@@ -2,11 +2,10 @@ import os
 import sqlite3
 from datetime import datetime, timedelta
 from typing import Optional, Tuple, List
+from pathlib import Path
 
-
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "economy.db")
-
-
+ROOT = Path(__file__).resolve().parent
+DB_PATH = ROOT / "economy.db"
 def get_connection():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     return sqlite3.connect(DB_PATH)
@@ -838,5 +837,6 @@ def add_shop_role(guild_id: int, role_id: int, price: int, stock: int = None, de
     conn.commit()
     conn.close()
     return True, "Роль успешно добавлена в магазин"
+
 
 
